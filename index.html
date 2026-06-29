@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DisasterGPT // Agentic Emergency Command & Response Platform</title>
+    <!-- Google Fonts for premium developer/tactical look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="earthquake">
+    <!-- Outer Glow Effects -->
+    <div class="ambient-glow"></div>
+
+    <div class="dashboard-container">
+        <!-- GLOBAL APP HEADER -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-wrapper">
+                    <svg class="logo-shield" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <circle cx="12" cy="11" r="3" class="shield-core"/>
+                    </svg>
+                    <div class="logo-text">
+                        <h1>DISASTER<span>GPT</span></h1>
+                        <span class="logo-sub">Tactical AI Response Platform</span>
+                    </div>
+                </div>
+                <div class="status-ticker">
+                    <span class="ticker-pulse"></span>
+                    <span class="ticker-label">SYSTEM STATUS:</span>
+                    <span class="ticker-content" id="alert-ticker">STANDBY - MONITORING GLOBAL TECTONIC AND METEOROLOGICAL ANOMALIES</span>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="llm-profile-selector">
+                    <label for="llm-select">AGENT CORE:</label>
+                    <select id="llm-select">
+                        <option value="gpt-4o">GPT-4o (Reasoning-Engine)</option>
+                        <option value="claude-3.5-sonnet">Claude 3.5 Sonnet (Analytical)</option>
+                        <option value="gemini-1.5-pro">Gemini 1.5 Pro (Long-Context)</option>
+                        <option value="local-llama3">Llama 3.1 70B (Air-Gapped)</option>
+                    </select>
+                </div>
+                <button class="icon-btn" id="settings-btn" title="System Variables Configuration">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+                <div class="system-time" id="clock">00:00:00 UTC</div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT GRID -->
+        <main class="dashboard-grid">
+            
+            <!-- LEFT PANEL: OPERATIONS & SCENARIOS -->
+            <section class="panel panel-left" id="panel-disasters">
+                <div class="panel-header">
+                    <h2>TACTICAL DISASTER HUB</h2>
+                    <span class="panel-subtitle">Select disaster center to reload telemetry & maps</span>
+                </div>
+                
+                <!-- 11 Disasters Grid Selection -->
+                <div class="disaster-select-grid">
+                    <button class="disaster-btn active" data-disaster="earthquake">
+                        <div class="disaster-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M6 12v3m4-3v6m4-6v4m4-4v5M6 9a3 3 0 0 1 6 0v3m-6-3V7a3 3 0 0 1 6 0M18 12V8a3 3 0 0 0-6 0"/></svg>
+                        </div>
+                        <span class="disaster-label">Earthquake</span>
+                    </button>
+                    
+                    <button class="disaster-btn" data-disaster="flood">
+                        <div class="disaster-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <span class="disaster-label">Flood</span>
+                    </button>
+                    
+                    <button class="disaster-btn" data-disaster="tsunami">
+                        <div class="disaster-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10c4 0 6 8 10 8s6-8 10-8M2 14c4 0 6 6 10 6s6-6 10-6M2 6c4 0 6 10 10 10s6-10 10-10"/></svg>
+                        </div>
+                        <span class="disaster-label">Tsunami</span>
+                    </button>
+                    
+                    <button class="disaster-btn" data-disaster="cyclone">
+                        <div class="disaster-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2a10 10 0 0 1 10 10c0 3-1.5 5.5-4 7m-6 3a10 10 0 0 1-10-10c0-3 1.5-5.5 4-7"/></svg>
+                        </div>
+                        <span class="disaster-label">Cyclone / Hurr.</span>
+                    </button>
+                    
+                    <button class="disaster-btn" data-disaster="landslide">
+                        <div class="disaster-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m21 16-4-4M17 20l-5-5M12 20 7 15M7 21l-4-4M2 20h20M2 4l12 6 8-3"/></svg>
+                        </div>
+                        <span class="disaster-label">Landslide</span>
+                    </button>
+                    
+                    <button class="disaster-btn" data-disaster="volcano">
+                        <div class="disaster-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 22 8-16 2 4 2-4 8 16H2zM9 10a3 3 0 0 1 6 0"/></svg>
+                        </div>
+                        <span class="disaster-label">Volcanic Erup.</span>
+                    </button>
+                    
+                    <button class="disaster-btn" data-disaster="drought">
+                        <div class="disaster-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12M12 8a4 4 0 0 0-4 4"/></svg>
+                        </div>
+                        <span class="disaster-label">Drought</span>
+                    </button>
+                    
+                    <button class="disaster-btn" data-disaster="heatwave">
+                        <div class="disaster-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg>
+                        </div>
+                        <span class="disaster-label">Heatwave</span>
+                    </button>
+                    
+                    <button class="disaster-btn" data-disaster="coldwave">
+                        <div class="disaster-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 4 4 20M4 4l16 16M12 2v20M2 12h20"/></svg>
+                        </div>
+                        <span class="disaster-label">Cold Wave</span>
+                    </button>
+                    
+                    <button class="disaster-btn" data-disaster="avalanche">
+                        <div class="disaster-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 22-8-6-4 4L2 12M14 6l-3-3-4 4M20 12l-3-2-2 3"/></svg>
+                        </div>
+                        <span class="disaster-label">Avalanche</span>
+                    </button>
+                    
+                    <button class="disaster-btn" data-disaster="wildfire">
+                        <div class="disaster-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                        </div>
+                        <span class="disaster-label">Wildfire</span>
+                    </button>
+                </div>
+
+                <!-- Scenario Drills Panel -->
+                <div class="scenarios-container">
+                    <div class="section-title-with-actions">
+                        <h3>ACTIVE CRISIS PRESETS</h3>
+                        <span class="badge red blinking">DRILLS</span>
+                    </div>
+                    <p class="section-desc">Select a simulated disaster scenario to auto-populate the Agent Terminal and load map markers.</p>
+                    <div class="scenario-list" id="scenarios-list">
+                        <!-- Populated by JS based on selected disaster -->
+                    </div>
+                </div>
+
+                <!-- System Stats Panel -->
+                <div class="telemetry-summary">
+                    <h3>SYSTEM HEALTH METRICS</h3>
+                    <div class="telemetry-item">
+                        <span>Agent Latency</span>
+                        <span class="telemetry-val" id="latency-val">120ms</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span>API Gateways</span>
+                        <span class="telemetry-val success">CONNECTED (14/14)</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span>Satellites Online</span>
+                        <span class="telemetry-val">GEONET-4, METEOSAT-12</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- CENTER PANEL: MAP VIEWPORT & AGENT CONSOLE -->
+            <section class="panel panel-center" id="panel-command-center">
+                <!-- Tactical Map Container -->
+                <div class="tactical-map-card">
+                    <div class="map-header">
+                        <div class="map-title-wrapper">
+                            <span class="map-status-dot blinking"></span>
+                            <h3>TACTICAL RESPONSE GEOMAP</h3>
+                        </div>
+                        <div class="map-legend">
+                            <span class="legend-item"><span class="legend-dot color-hazard"></span> Hazard Zone</span>
+                            <span class="legend-item"><span class="legend-dot color-shelter"></span> Shelter</span>
+                            <span class="legend-item"><span class="legend-dot color-hospital"></span> Medical</span>
+                            <span class="legend-item"><span class="legend-dot color-route"></span> Route</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic SVG Map -->
+                    <div class="map-viewport-wrapper">
+                        <div class="grid-overlay"></div>
+                        <svg id="tactical-svg-map" class="tactical-map" viewBox="0 0 800 450">
+                            <!-- Background Map grid paths will be generated by JS -->
+                            <g id="map-grid"></g>
+                            <g id="map-coastline"></g>
+                            <g id="map-roads"></g>
+                            <g id="map-hazards"></g>
+                            <g id="map-routes"></g>
+                            <g id="map-pins"></g>
+                        </svg>
+                        <div class="map-coordinates" id="map-coords">CURSOR: 35.6762° N, 139.6503° E (TOKYO)</div>
+                    </div>
+                </div>
+                
+                <!-- Agent Command Console (Chat + Logs) -->
+                <div class="agent-console-card">
+                    <div class="tabs-container">
+                        <button class="console-tab active" data-tab="terminal">AGENT INTERFACE</button>
+                        <button class="console-tab" data-tab="reasoning">CHAIN OF THOUGHT LOGS</button>
+                        <button class="console-tab" data-tab="output-plan">RESPONSE & PREVENTION PLAN</button>
+                    </div>
+
+                    <div class="console-body">
+                        <!-- TAB 1: Terminal Chat Interface -->
+                        <div class="console-tab-content active" id="tab-terminal">
+                            <div class="terminal-logs-window" id="terminal-history">
+                                <div class="terminal-line system-msg">
+                                    <span class="terminal-timestamp">[22:33:52]</span> 
+                                    <span class="terminal-tag">[SYSTEM]</span> DisasterGPT Core loaded successfully. Ready for queries.
+                                </div>
+                                <div class="terminal-line system-msg">
+                                    <span class="terminal-timestamp">[22:33:53]</span> 
+                                    <span class="terminal-tag">[SYSTEM]</span> Tactical GIS Map initialized. Connected to 11 sensor networks.
+                                </div>
+                            </div>
+                            
+                            <form class="terminal-input-bar" id="terminal-form">
+                                <span class="prompt-symbol">&gt;_</span>
+                                <input type="text" id="terminal-query" placeholder="Ask details, coordinate safety protocols, or configure evacuation routing..." autocomplete="off">
+                                <button type="submit" class="submit-btn" id="run-simulation-btn">
+                                    <span>LAUNCH AGENT</span>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- TAB 2: Agent Reasoning Engine (Chain of Thought Visualizer) -->
+                        <div class="console-tab-content" id="tab-reasoning">
+                            <div class="reasoning-flow" id="reasoning-timeline">
+                                <div class="empty-state">
+                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                    <p>No active reasoning thread. Select a scenario drill or enter a custom prompt above to start the agentic loop.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: Structured AI Response Plan (Awareness, Prevention, Response) -->
+                        <div class="console-tab-content" id="tab-output-plan">
+                            <div class="final-report-wrapper" id="final-report-container">
+                                <div class="report-header">
+                                    <div class="report-meta">
+                                        <h3 id="report-title">EMERGENCY OPERATIONS REPORT</h3>
+                                        <span class="report-timestamp" id="report-time">---</span>
+                                    </div>
+                                    <button class="print-btn" onclick="window.print()">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+                                        EXPORT OPERATIONS PLAN
+                                    </button>
+                                </div>
+                                
+                                <div class="report-grid" id="report-content">
+                                    <div class="empty-state">
+                                        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                        <p>No Operations Report drafted yet. The AI agent will compile critical prevention, awareness, and response guidelines upon execution.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- RIGHT PANEL: INTERACTIVE TOOL CHEST & SENSORS -->
+            <section class="panel panel-right" id="panel-tools">
+                <div class="panel-header">
+                    <h2>AGENTIC TOOL CHEST</h2>
+                    <span class="panel-subtitle">Tools called by the AI to retrieve telemetry & maps</span>
+                </div>
+
+                <!-- Tool Registry list -->
+                <div class="tool-registry" id="tool-registry-list">
+                    <!-- Loaded dynamically via JS with manual test execute trigger -->
+                </div>
+
+                <!-- Live Sensor Graph Section -->
+                <div class="sensor-graphs-container">
+                    <div class="sensor-header">
+                        <h3>REAL-TIME SENSOR FEED</h3>
+                        <span class="sensor-status blinking-fast" id="sensor-feed-status">LIVE FEED</span>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="sensor-canvas" width="320" height="140"></canvas>
+                    </div>
+                    <div class="sensor-stats-grid">
+                        <div class="sensor-stat-card">
+                            <span class="sensor-stat-label" id="sens-1-label">SEISMIC MAG</span>
+                            <span class="sensor-stat-val" id="sens-1-val">0.0 M</span>
+                        </div>
+                        <div class="sensor-stat-card">
+                            <span class="sensor-stat-label" id="sens-2-label">DEPTH / PEAK</span>
+                            <span class="sensor-stat-val" id="sens-2-val">10 km</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL 1: SYSTEM SETTINGS -->
+    <div class="modal-backdrop" id="settings-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>SYSTEM VARIABLES & LLM CONTROL</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Agent Temperature (Reasoning Depth)</label>
+                    <input type="range" min="0" max="1" step="0.1" value="0.2" id="cfg-temp">
+                    <div class="range-vals">
+                        <span>0.0 (Deterministic)</span>
+                        <span id="temp-val-display">0.2</span>
+                        <span>1.0 (Creative)</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Max Reasoning Steps</label>
+                    <input type="number" min="3" max="15" value="6" id="cfg-steps">
+                </div>
+                <div class="form-group">
+                    <label>Telemetry Simulation Seed</label>
+                    <input type="text" value="ALPHA-SEC-4" id="cfg-seed">
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="cfg-sat-overlay" checked>
+                    <label for="cfg-sat-overlay">Enable Satellite Image Pre-Processing</label>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="cfg-voice" checked>
+                    <label for="cfg-voice">Acoustic Speech Alerts (Web Speech API)</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn">CANCEL</button>
+                <button class="modal-btn save-btn" id="save-settings-btn">APPLY CONFIG</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: MANUAL TOOL TESTING -->
+    <div class="modal-backdrop" id="tool-test-modal">
+        <div class="modal-card tool-modal">
+            <div class="modal-header">
+                <h3>MANUAL TOOL EXECUTION PANEL</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tool-execute-header">
+                    <span class="tool-tag" id="manual-tool-name">analyze_seismic_sensors</span>
+                    <p id="manual-tool-desc">Queries active seismograph sensors.</p>
+                </div>
+                
+                <div class="manual-tool-inputs" id="manual-tool-fields">
+                    <!-- Dynamic inputs based on selected tool parameters -->
+                </div>
+
+                <div class="manual-tool-execution-result">
+                    <label>Tool Output JSON Log:</label>
+                    <pre><code id="manual-tool-output">Execute the tool to view raw JSON returns.</code></pre>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn">CLOSE</button>
+                <button class="modal-btn execute-btn" id="manual-tool-run-btn">TRIGGER TOOL</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
